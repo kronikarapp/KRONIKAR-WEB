@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KRONİKAR – Otomobil İlanları</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&family=Barlow+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f3;--card:#fff;--ink:#14232b;--mut:#5d6f77;--top:#0f3d3e;--acc:#ff6a2b;--line:#d5dee0;--part:#cfd8dc;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d181d;--card:#16252c;--ink:#e8f0f2;--mut:#9bb0b8;--line:#29404a;--part:#3a525c;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d181d;--card:#16252c;--ink:#e8f0f2;--mut:#9bb0b8;--line:#29404a;--part:#3a525c;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;padding-bottom:80px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--top);z-index:10}
+header{background:var(--top);color:#fff;padding:12px 16px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:10px;align-items:center}
+header b{font:800 30px 'Barlow Condensed',sans-serif;letter-spacing:1px;flex:1}
+header button{width:auto;padding:6px 12px;background:transparent;color:#fff;border-color:#ffffff66;font-size:14px}
+main{max-width:1100px;margin:auto;padding:14px}
+input,select,textarea,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px;width:100%;min-width:0}
+input[type=checkbox]{width:auto;margin-right:8px}
+button{cursor:pointer;font-weight:700}.go{background:var(--acc);border-color:var(--acc);color:#1a0b03}
+.wa{background:#25d366;border-color:#25d366;color:#052e14}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.lay{display:block}.side{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.side summary{font-weight:700;cursor:pointer}.side h4{margin:12px 0 4px;font:600 18px 'Barlow Condensed',sans-serif;color:var(--mut);text-transform:uppercase}
+@media(min-width:820px){.lay:has(.side[open]){display:grid;grid-template-columns:290px 1fr;gap:16px;align-items:start}.side{position:sticky;top:76px;max-height:calc(100vh - 150px);overflow:auto}}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:10px}
+.car{background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line);cursor:pointer;position:relative}
+.ph{aspect-ratio:16/10;display:block;width:100%;object-fit:cover;background:#123f46}
+.in{padding:10px 12px}.in h3{margin:0;font:600 21px 'Barlow Condensed',sans-serif}
+.pr{font:800 26px 'Barlow Condensed',sans-serif;color:var(--acc)}.mu{color:var(--mut);font-size:14px}
+.plate{display:inline-block;border:2px solid var(--ink);border-left:10px solid #1f58c7;border-radius:5px;padding:0 8px;font:800 17px 'Barlow Condensed',sans-serif}
+.star{position:absolute;top:8px;right:8px;width:auto;padding:4px 10px;border-radius:20px;opacity:.95}
+.badge{display:inline-block;background:var(--acc);color:#1a0b03;border-radius:5px;padding:0 6px;font-size:12px;font-weight:700}
+.th{display:flex;gap:6px;overflow-x:auto;padding:6px 0}.th img{width:84px;height:56px;object-fit:cover;border-radius:6px;cursor:pointer;border:2px solid transparent;flex:none}.th img.on{border-color:var(--acc)}
+table{width:100%;border-collapse:collapse}td{padding:6px 4px;border-bottom:1px solid var(--line)}td:first-child{color:var(--mut);width:40%}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}
+nav button{border:0;border-radius:0;padding:14px 4px;color:var(--mut)}nav button.on{color:var(--acc);box-shadow:inset 0 3px var(--acc)}
+label{display:block;margin-top:10px;font-weight:500}label.ck{display:flex;align-items:center}fieldset{border:1px solid var(--line);border-radius:12px;margin:12px 0;padding:4px 12px 12px;background:var(--card)}legend{font:800 20px 'Barlow Condensed',sans-serif;color:var(--acc);padding:0 6px}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.auth{max-width:420px;margin:10px auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.auth h2{margin:0 0 8px;font:800 28px 'Barlow Condensed',sans-serif}
+.note{background:#fff3cd;color:#4a3a00;border-radius:8px;padding:10px 12px;margin:10px 0}
+.err{background:#fde2e4;color:#6b0f1a;border-radius:8px;padding:10px 12px;margin:10px 0}
+.ok{background:#d9f5e3;color:#0b3d1d;border-radius:8px;padding:10px 12px;margin:10px 0}
+.link{background:none;border:0;color:var(--acc);padding:6px 0;text-align:left;width:auto;text-decoration:underline}
+.diag{text-align:center}.diag svg{width:100%;max-width:230px;height:auto}
+.part{fill:var(--part);stroke:var(--ink);stroke-width:1.5;stroke-opacity:.45}
+.part[data-part]{cursor:pointer}.part[data-part]:hover{stroke-opacity:1}
+.s1{fill:#f2b705}.s2{fill:#2f6fed}.s3{fill:#d7263d}
+.glass{fill:#9fb6c0;opacity:.55}.whl{fill:#222}
+.lg{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-size:13px;margin:6px 0}
+.lg i{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid var(--line);vertical-align:-2px;margin-right:4px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 18px}.cats button{padding:22px 8px;font:800 26px 'Barlow Condensed',sans-serif;background:var(--top);border-color:var(--top);color:#fff}.cats button span{display:block;font-size:36px}
+</style>
+</head>
+<body>
+<header id="hd"></header>
+<main id="m"></main>
+<nav id="n"></nav>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithPopup,GoogleAuthProvider,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,sendPasswordResetEmail,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,doc,setDoc,getDoc,addDoc,updateDoc,deleteDoc,onSnapshot,query,orderBy,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* ====== 1) FIREBASE AYARLARI: Firebase konsolundan kopyalayıp buraya yapıştırın ====== */
+const firebaseConfig={
+ apiKey:"AIzaSyDBUcH6whR90dtCVc_j5jFhUQ3rRVwowV0",
+ authDomain:"kronikar-8cef7.firebaseapp.com",
+ projectId:"kronikar-8cef7",
+ storageBucket:"kronikar-8cef7.firebasestorage.app",
+ messagingSenderId:"611490873635",
+ appId:"1:611490873635:web:35e94e60d95a6629020c96",
+ measurementId:"G-DCYBS7NZTZ"
+};
+/* ================================================================================== */
+const cfgOk=!String(firebaseConfig.apiKey).startsWith('BURAYA');
+let auth,db;
+if(cfgOk){const app=initializeApp(firebaseConfig);auth=getAuth(app);auth.languageCode='tr';db=getFirestore(app)}
+
+const P=s=>Object.fromEntries(s.split('|').map(x=>{const i=x.indexOf(':');return[x.slice(0,i),x.slice(i+1).split(',')]}));
+const B=P(`Alfa Romeo:Giulia,Giulietta,MiTo,Stelvio,Tonale,147,156|Audi:A1,A3,A4,A5,A6,A7,A8,Q2,Q3,Q5,Q7,Q8,TT,e-tron|BMW:1 Serisi,2 Serisi,3 Serisi,4 Serisi,5 Serisi,6 Serisi,7 Serisi,8 Serisi,X1,X2,X3,X4,X5,X6,X7,Z4,i3,i4,iX|BYD:Atto 3,Seal,Han,Dolphin,Tang|Chery:Tiggo 7 Pro,Tiggo 8 Pro,Omoda 5|Chevrolet:Aveo,Captiva,Cruze,Lacetti,Spark,Kalos|Chrysler:300C,Voyager,PT Cruiser|Citroen:C-Elysee,C3,C3 Aircross,C4,C4 Cactus,C5,C5 Aircross,Berlingo,Nemo|Cupra:Formentor,Born,Leon|Dacia:Sandero,Sandero Stepway,Logan,Duster,Jogger,Lodgy,Spring|DS:DS 3,DS 4,DS 7|Fiat:500,500X,Doblo,Egea,Fiorino,Linea,Panda,Punto,Tipo,Albea,Palio,Bravo,Freemont|Ford:Fiesta,Focus,Fusion,Kuga,Mondeo,Mustang,Puma,Ranger,EcoSport,C-Max,B-Max,Courier,Connect|Honda:Accord,City,Civic,CR-V,HR-V,Jazz|Hyundai:Accent,Accent Blue,Elantra,i10,i20,i30,Ioniq,Kona,Santa Fe,Tucson,Bayon,Getz,Matrix|Jaguar:E-Pace,F-Pace,F-Type,XE,XF,XJ|Jeep:Avenger,Cherokee,Compass,Grand Cherokee,Renegade,Wrangler|Kia:Ceed,Picanto,Rio,Sorento,Sportage,Stonic,Niro,EV6,Cerato,Optima|Land Rover:Defender,Discovery,Discovery Sport,Freelander,Range Rover,Range Rover Evoque,Range Rover Sport,Velar|Lexus:CT,ES,IS,NX,RX,UX|Mazda:2,3,6,CX-3,CX-5,CX-30,MX-5|Mercedes-Benz:A Serisi,B Serisi,C Serisi,CLA,CLS,E Serisi,S Serisi,GLA,GLB,GLC,GLE,GLS,G Serisi,Vito,EQC,EQA|MG:ZS,HS,MG4,Marvel R|Mini:Cooper,Cooper S,Clubman,Countryman|Mitsubishi:ASX,Colt,Eclipse Cross,L200,Lancer,Outlander,Pajero|Nissan:Juke,Micra,Note,Qashqai,X-Trail,Primera,Almera,Leaf,Navara|Opel:Astra,Combo,Corsa,Crossland,Grandland,Insignia,Mokka,Vectra,Zafira,Meriva,Tigra|Peugeot:106,206,207,208,301,307,308,408,2008,3008,5008,Partner,Rifter|Porsche:911,718,Cayenne,Macan,Panamera,Taycan|Renault:Austral,Captur,Clio,Clio Sport Tourer,Fluence,Kadjar,Koleos,Laguna,Megane,Megane Sedan,Symbol,Taliant,Talisman,Twingo,Zoe,R 9,R 12,Broadway|Seat:Altea,Arona,Ateca,Cordoba,Ibiza,Leon,Toledo,Tarraco|Skoda:Fabia,Kamiq,Karoq,Kodiaq,Octavia,Rapid,Scala,Superb,Yeti,Enyaq|Smart:Fortwo,Forfour|Subaru:Forester,Impreza,Legacy,Outback,XV|Suzuki:Swift,Vitara,SX4,S-Cross,Jimny,Ignis,Baleno|Tesla:Model S,Model 3,Model X,Model Y|Tofaş:Şahin,Doğan,Kartal,Murat 124,Serçe,Tempra,Tipo|Togg:T10X,T10F|Toyota:Auris,Avensis,C-HR,Corolla,Corolla Hybrid,Camry,Hilux,Land Cruiser,Prius,Proace,RAV4,Yaris,Yaris Cross,Verso|Volkswagen:Amarok,Arteon,Beetle,Caddy,Golf,Jetta,Passat,Polo,Scirocco,T-Cross,T-Roc,Taigo,Tiguan,Touareg,Touran,Transporter,ID.3,ID.4,Bora,Lupo|Volvo:C30,S40,S60,S80,S90,V40,V60,V90,XC40,XC60,XC90|Diğer:Diğer`);
+const X=P(`Alfa Romeo:33,145,146,155,159,164,166,Brera,GT,Spider|Aston Martin:DB9,DB11,DBS,Vantage,Vanquish,Rapide,DBX|Audi:80,100,200,A2,A3 Sportback,A5 Sportback,A6 Allroad,A7 Sportback,Allroad,Q4 e-tron,Q6 e-tron,R8,RS3,RS4,RS5,RS6,RS7,RSQ8,S3,S4,S5,S6,S8,SQ5,SQ7,TT RS|BMW:M2,M3,M4,M5,M6,M8,X3 M,X5 M,Z3,Z8,i5,i7,i8,iX1,iX2,iX3,2 Serisi Active Tourer,2 Serisi Gran Coupe,3 Serisi Gran Turismo,4 Serisi Gran Coupe,5 Serisi Gran Turismo|Bentley:Bentayga,Continental GT,Flying Spur,Mulsanne|Cadillac:ATS,CTS,Escalade,SRX,XT5,Seville,Eldorado,Lyriq|Chevrolet:Camaro,Corvette,Epica,Evanda,Malibu,Orlando,Silverado,Trax,Tahoe,Equinox,Matiz,Nubira,Blazer,Impala,Bolt|Chrysler:Crossfire,Neon,Sebring,Stratus,Pacifica,Grand Voyager|Citroen:AX,BX,C1,C2,C4 Picasso,C4 Grand Picasso,C4 X,C5 X,C6,C8,CX,Evasion,Jumpy,Saxo,Xantia,XM,Xsara,Xsara Picasso,ZX,Berlingo Multispace,Ami,e-C4,Spacetourer|Cupra:Ateca,Tavascan,Terramar|Dacia:Dokker,Solenza,Nova,1310,Bigster|Daewoo:Espero,Lanos,Leganza,Nexia,Tico|Daihatsu:Charade,Cuore,Sirion,Terios,YRV,Copen,Materia|Dodge:Avenger,Caliber,Challenger,Charger,Journey,Nitro,Ram,Viper,Durango|DS:DS 3 Crossback,DS 4 Crossback,DS 5,DS 9|Ferrari:296,458,488,812,California,F8,Portofino,Roma,SF90|Fiat:126,127,131,Uno,Tempra,Marea,Stilo,Idea,Multipla,Qubo,Scudo,Ducato,Grande Punto,Punto Evo,Cinquecento,Seicento,Sedici,Brava,Siena,Doblo Cargo,500L,500e,Talento,Ulysse|Ford:Escort,Orion,Sierra,Taurus,Transit,Transit Courier,Transit Custom,Tourneo Connect,Tourneo Courier,Tourneo Custom,Galaxy,S-Max,Ka,Capri,Cougar,Explorer,Edge,Maverick,Mustang Mach-E,Focus RS,Focus ST,Fiesta ST,F-150,Bronco,Probe,Granada,Scorpio|Honda:Civic Sedan,Civic Hatchback,Civic Type R,CR-Z,Insight,Legend,Prelude,S2000,FR-V,Stream,Integra,e,ZR-V|Hyundai:Atos,Coupe,Galloper,H-1,i40,ix20,ix35,Sonata,Terracan,Trajet,Veloster,Staria,Ioniq 5,Ioniq 6,Lantra,Excel,Pony,Genesis,Kona Electric|Infiniti:Q30,Q50,Q60,QX30,QX50,QX70,FX,G37,EX|Isuzu:D-Max,Trooper|Jaguar:E-Type,I-Pace,S-Type,X-Type,XK,XKR|Jeep:Commander,Patriot,Gladiator,Liberty,Wagoneer|Kia:Carens,Carnival,Clarus,Magentis,Pride,Sephia,Shuma,Soul,Venga,XCeed,Proceed,EV9,Stinger,Sedona,Opirus,Cee'd|Lada:1200,Niva,Samara,Vesta,Kalina,Priora,Granta,Largus,2107,2110|Lamborghini:Aventador,Huracan,Urus,Gallardo,Murcielago|Lancia:Delta,Musa,Thesis,Ypsilon,Lybra,Phedra,Kappa|Land Rover:Defender 90,Defender 110,Discovery 4|Lexus:CT 200h,GS,IS 250,LS,LC,LX,RC,RX 450h,NX 300h,UX 250h,RZ,LBX,SC|Maserati:Ghibli,Grecale,GranTurismo,Levante,Quattroporte,MC20|Mazda:323,626,CX-60,CX-7,CX-9,MX-30,Premacy,RX-8,Demio,MPV,Tribute,5|McLaren:570S,720S,GT,Artura|Mercedes-Benz:190,CL,CLA Shooting Brake,CLK,SL,SLK,SLC,AMG GT,Vaneo,Vito Tourer,V Serisi,Sprinter,Viano,ML,GL,R Serisi,GLK,EQB,EQE,EQS,G 63,C 63 AMG,E 63 AMG,A 45 AMG,Maybach,X Serisi,Citan,Marco Polo,GLE Coupe,GLC Coupe|MG:3,5,HS Plug-in,ZS EV,Cyberster,MG7,TF|Mini:Cabrio,Coupe,Paceman,Roadster,Cooper SE,John Cooper Works,One|Mitsubishi:Carisma,Galant,Grandis,Space Star,Space Wagon,Sigma,Pajero Sport,Pajero Pinin,Outlander PHEV,i-MiEV,Eclipse,3000GT|Nissan:100NX,200SX,350Z,370Z,GT-R,Maxima,Murano,Pathfinder,Patrol,Pixo,Primastar,Pulsar,Qashqai+2,Sunny,Terrano,Tiida,Townstar,Ariya,NV200,Interstar,Cube,Kicks,Skyline,Silvia,Stanza,Bluebird|Opel:Adam,Agila,Ampera,Antara,Astra Sedan,Astra Station Wagon,Calibra,Cascada,Frontera,GT,Kadett,Karl,Omega,Rekord,Senator,Signum,Speedster,Vivaro,Movano,Zafira Tourer,Corsa-e,Mokka-e,Combo Life,Manta,Ascona|Peugeot:107,108,205,306,309,405,406,407,505,605,607,807,1007,4007,4008,RCZ,Bipper,Expert,Boxer,Traveller,Ion,e-208,e-2008,Tepee|Porsche:912,924,928,944,968,Boxster,Cayman,718 Cayman,718 Boxster,911 Carrera,911 Turbo,911 GT3,Cayenne Coupe,Macan Electric|Proton:Gen-2,Persona,Satria,Savvy,Waja|Renault:5,9,11,19,21,25,Alaskan,Arkana,Avantime,Clio Sedan,Clio Symbol,Espace,Express,Fuego,Grand Scenic,Kangoo,Kangoo Multix,Master,Megane Coupe,Megane Hatchback,Megane E-Tech,Megane Station,Modus,R 5 E-Tech,Rafale,Safrane,Scenic,Scenic E-Tech,Trafic,Vel Satis,Wind,Twizy,Toros,Tondar|Rolls-Royce:Cullinan,Dawn,Ghost,Phantom,Wraith,Spectre|Rover:25,45,75,200,400,600,800,Mini,Metro|Saab:9-3,9-5,900,9000|Seat:124,127,131,Alhambra,Exeo,Fura,Inca,Mii,Marbella,Ronda,Leon Cupra,Leon ST|Skoda:105,120,130,Citigo,Felicia,Favorit,Roomster,Octavia RS,Octavia Combi,Fabia Combi,Elroq,Enyaq Coupe,Superb Combi,Rapid Spaceback,Forman|SsangYong:Actyon,Korando,Kyron,Musso,Rexton,Rodius,Tivoli,Torres|Subaru:BRZ,Crosstrek,Justy,Levorg,Solterra,Tribeca,WRX,WRX STI,SVX,Baja|Suzuki:Alto,Celerio,Grand Vitara,Liana,Splash,Wagon R,Swift Sport,Samurai,Kizashi,Across,Maruti,Cappuccino|Tata:Indica,Indigo,Safari,Xenon,Nano,Vista|Tesla:Cybertruck,Roadster|Tofaş:131,132,Doğan SLX,Şahin S,Şahin 5,Murat 131,Kartal SLX,Uno|Anadol:A1,A2,FW11,STC-16,SV-1600|Toyota:4Runner,Aygo,Aygo X,Avalon,bZ4X,Carina,Celica,Corolla Verso,Corolla Sedan,Corolla Cross,Corolla Touring Sports,Crown,Fortuner,GR86,GR Yaris,GT86,Highlander,Hiace,Land Cruiser Prado,MR2,Previa,Prius+,Prius Plug-in,Proace City,Proace Verso,Sienna,Starlet,Supra,Tundra,Urban Cruiser,Yaris Hybrid,Tercel,Corona,Auris Hybrid,Camry Hybrid,Sequoia|Volkswagen:Atlas,Caravelle,Corrado,CC,Crafter,Derby,Eos,Fox,Golf Plus,Golf Variant,Golf R,Golf GTI,Golf Sportsvan,Golf Cabrio,ID.5,ID.7,ID.Buzz,Multivan,Passat Variant,Passat CC,Passat Alltrack,Phaeton,Polo Sedan,Polo GTI,Santana,Sharan,Taos,Tiguan Allspace,T-Roc Cabrio,Up!,Vento,Karmann Ghia,Arteon Shooting Brake,Lavida|Volvo:240,244,340,440,460,740,850,940,960,C70,S70,V50,V70,V70 XC,V90 Cross Country,XC70,EX30,EX90,C40,EX40|BAIC:BJ40,X55,X7,EU5|Geely:Coolray,Emgrand,Geometry C,Okavango,Monjaro,Atlas|Haval:H6,Jolion,Dargo|Leapmotor:C10,T03|Lynk & Co:01,02,03,05|Polestar:1,2,3,4|Xpeng:G6,G9,P7|Zeekr:001,X,7X|Ora:Funky Cat,Good Cat|DFSK:Glory 580,Seres 3,Fengon|Jaecoo:J7,J8|Great Wall:Wingle,Steed|Lincoln:Aviator,Continental,MKZ,Navigator,Nautilus|Pontiac:Firebird,Grand Am,Grand Prix,Trans Am,Solstice|Hummer:H2,H3,EV|GMC:Sierra,Yukon,Terrain|Buick:Enclave,Encore,Regal,Lucerne|Plymouth:Voyager,Barracuda|Mercury:Cougar,Grand Marquis|Oldsmobile:Cutlass,Alero|Saturn:Ion,Sky,Vue|Ram:1500,2500,ProMaster|Lotus:Elise,Evora,Exige,Emira,Eletre|Morgan:Plus 4,Aero 8|Bugatti:Veyron,Chiron|Alpine:A110,A290|Triumph:Spitfire,TR6,Stag|Austin:Mini,Healey|Datsun:120Y,240Z|Simca:1000,1100|Zastava:Yugo,Florida,101|FSO:Polonez|Moskvich:412,2140|Trabant:601|Wartburg:353`);
+for(const k in X)B[k]=[...new Set([...(B[k]||[]),...X[k]])];
+for(const k in B)B[k].sort((a,b)=>a.localeCompare(b,'tr',{numeric:true}));
+{const o=Object.keys(B).filter(k=>k!=='Diğer').sort((a,b)=>a.localeCompare(b,'tr')).concat('Diğer'),t={};o.forEach(k=>t[k]=B[k]);for(const k of Object.keys(B))delete B[k];Object.assign(B,t)}
+const IL='Adana,Adıyaman,Afyonkarahisar,Ağrı,Aksaray,Amasya,Ankara,Antalya,Ardahan,Artvin,Aydın,Balıkesir,Bartın,Batman,Bayburt,Bilecik,Bingöl,Bitlis,Bolu,Burdur,Bursa,Çanakkale,Çankırı,Çorum,Denizli,Diyarbakır,Düzce,Edirne,Elazığ,Erzincan,Erzurum,Eskişehir,Gaziantep,Giresun,Gümüşhane,Hakkari,Hatay,Iğdır,Isparta,İstanbul,İzmir,Kahramanmaraş,Karabük,Karaman,Kars,Kastamonu,Kayseri,Kırıkkale,Kırklareli,Kırşehir,Kilis,Kocaeli,Konya,Kütahya,Malatya,Manisa,Mardin,Mersin,Muğla,Muş,Nevşehir,Niğde,Ordu,Osmaniye,Rize,Sakarya,Samsun,Siirt,Sinop,Sivas,Şanlıurfa,Şırnak,Tekirdağ,Tokat,Trabzon,Tunceli,Uşak,Van,Yalova,Yozgat,Zonguldak'.split(',');
+const H=['Hatasız, boyasız','Boyalı parça var','Değişen parça var','Ağır hasar kayıtlı'],K=['Sahibinden','Galeriden','Yetkili bayiden'],KS=['Sedan','Hatchback 5 kapı','Hatchback 3 kapı','Station Wagon','SUV / Crossover','Coupe','Cabrio','MPV / Minivan','Pick-up','Panelvan'];
+const Y=['Benzin','Dizel','LPG & Benzin','Hibrit','Elektrik'],V=['Manuel','Otomatik','Yarı otomatik'],C=['Önden çekiş','Arkadan itiş','4WD (sürekli)','AWD (elektronik)'],T=['Evet','Hayır'];
+const R={Beyaz:'#eceff1',Siyah:'#111',Gri:'#8d99a3','Gümüş':'#c3cad0','Kırmızı':'#d7263d',Mavi:'#2f6fed',Lacivert:'#14286b','Yeşil':'#17a398','Sarı':'#f2b705',Turuncu:'#ff6a2b',Kahverengi:'#6b4a35',Bej:'#d9c7a3'},RK=Object.keys(R);
+const SR=['Yeniye göre','Fiyat (artan)','Fiyat (azalan)','Yıl (yeni→eski)','Yıl (eski→yeni)','KM (az→çok)'];
+
+/* ---- Hasar şeması ---- */
+const HS=['Orijinal','Lokal boyalı','Boyalı','Değişen'];
+const PT=[['kaput','Kaput'],['on_tampon','Ön tampon'],['tavan','Tavan'],['bagaj','Bagaj'],['arka_tampon','Arka tampon'],['sol_on_camurluk','Sol ön çamurluk'],['sol_on_kapi','Sol ön kapı'],['sol_arka_kapi','Sol arka kapı'],['sol_arka_camurluk','Sol arka çamurluk'],['sag_on_camurluk','Sağ ön çamurluk'],['sag_on_kapi','Sağ ön kapı'],['sag_arka_kapi','Sağ arka kapı'],['sag_arka_camurluk','Sağ arka çamurluk']];
+const GEO={on_tampon:[56,6,88,26],kaput:[56,36,88,74],tavan:[56,152,88,72],bagaj:[56,262,88,56],arka_tampon:[56,322,88,26],sol_on_camurluk:[14,40,38,66],sol_on_kapi:[14,110,38,62],sol_arka_kapi:[14,176,38,62],sol_arka_camurluk:[14,242,38,76],sag_on_camurluk:[148,40,38,66],sag_on_kapi:[148,110,38,62],sag_arka_kapi:[148,176,38,62],sag_arka_camurluk:[148,242,38,76]};
+const diagram=(hs,edit)=>`<svg viewBox="0 0 200 356" role="img" aria-label="Araç hasar şeması"><rect class="whl" x="5" y="52" width="8" height="34" rx="3"/><rect class="whl" x="5" y="256" width="8" height="34" rx="3"/><rect class="whl" x="187" y="52" width="8" height="34" rx="3"/><rect class="whl" x="187" y="256" width="8" height="34" rx="3"/>${PT.map(([k,l])=>{const g=GEO[k],s=hs[k]||0;return `<rect class="part s${s}" ${edit?`data-part="${k}" tabindex="0" role="button"`:''} x="${g[0]}" y="${g[1]}" width="${g[2]}" height="${g[3]}" rx="8"><title>${l}: ${HS[s]}</title></rect>`}).join('')}<rect class="glass" x="62" y="114" width="76" height="32" rx="6"/><rect class="glass" x="62" y="230" width="76" height="28" rx="6"/></svg>`;
+const legend=()=>`<div class="lg">${HS.map((h,i)=>`<span><i class="part s${i}"></i>${h}</span>`).join('')}</div>`;
+const hsList=hs=>{const a=PT.filter(([k])=>hs[k]).map(([k,l])=>`${l}: <b>${HS[hs[k]]}</b>`);return a.length?a.join('<br>'):'<span class="mu">Tüm parçalar orijinal.</span>'};
+const calcHasar=(hs,agir)=>agir?H[3]:Object.values(hs).includes(3)?H[2]:Object.values(hs).some(v=>v>0)?H[1]:H[0];
+
+/* ---- Durum ---- */
+let user=null,pend=null,ilanlar=[],ready=false,favs=[],ss=[];
+let fopen=false,tab='ana',f={},photos=[],lim=12,cur=null,after=null,authMode='login',authMsg=null,editId=null,ed={},hs={},authReady=false;
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const act=()=>ilanlar.filter(c=>!c.pasif),mineL=()=>ilanlar.filter(c=>user&&c.uid===user.uid),tl=n=>Number(n).toLocaleString('tr-TR'),low=s=>String(s).toLocaleLowerCase('tr'),ts=c=>c.createdAt?.seconds??Date.now()/1000;
+const pic=(c,i=0)=>!(c.fotos&&c.fotos[i])&&isE(c)?`<svg class="ph" viewBox="0 0 160 100" aria-hidden="true"><path d="M40 85V48L80 18l40 30v37z" fill="#cfd8dc"/><path d="M70 85V60h20v25z" fill="#ff6a2b"/></svg>`:c.fotos&&c.fotos[i]?`<img class="ph" alt="${esc(c.baslik)}" src="${c.fotos[i]}">`:`<svg class="ph" viewBox="0 0 160 100" aria-hidden="true"><path d="M20 70V55l22-5 20-18h38l22 19 20 5v14z" fill="${R[c.renk]||'#ccd'}"/><g fill="#111" stroke="#ddd" stroke-width="4"><circle cx="48" cy="70" r="11"/><circle cx="116" cy="70" r="11"/></g></svg>`;
+const card=c=>`<article class="car" tabindex="0" data-id="${c.id}">${pic(c)}<button class="star" data-fav2="${c.id}" aria-label="Favori">${favs.includes(c.id)?'★':'☆'}</button><div class="in"><h3>${esc(c.baslik||c.marka+' '+c.model)}</h3><div class="pr">${tl(c.fiyat)} TL</div>${isE(c)?'':`<span class="plate">${c.yil}</span> `}<span class="mu">${spec(c)}</span>${c.pasif?' <span class="badge">Yayında değil</span>':''}</div></article>`;
+const isE=c=>c.kategori==='emlak';
+const ET=['Satılık','Kiralık','Devren'],EA=['Konut','İş Yeri','Arsa / Tarla','Günlük Kiralık'],EO=['1+0','1+1','2+1','3+1','4+1','5+ ve üzeri'],EK=['Sahibinden','Emlak ofisinden','İnşaat firmasından'],EI=['Kombi (Doğalgaz)','Merkezi','Yerden ısıtma','Klima','Soba','Yok'],EY=['0 (Yeni)','1-4','5-10','11-15','16 ve üzeri'],ED=['Kat mülkiyetli','Kat irtifaklı','Hisseli tapu','Müstakil tapulu','Tapu yok'];
+const ESEL=[['islem','İşlem tipi',ET],['altKategori','Alt kategori',EA],['oda','Oda sayısı',EO],['sehir','İl',null],['kimden','Kimden',EK]],ERG=[['fiyat','Fiyat (TL)'],['m2','Metrekare']];
+const spec=c=>(isE(c)?[c.islem,c.altKategori,c.oda,c.m2&&c.m2+' m²',c.sehir]:[tl(c.km)+' km',c.yakit,c.vites,c.sehir]).filter(Boolean).map(esc).join(', ');
+const list=(a,bos)=>a.length?`<div class="list">${a.map(card).join('')}</div>`:`<p>${bos}</p>`;
+const opts=(a,v)=>a.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');
+const SEL=[['marka','Marka'],['model','Model'],['kasa','Kasa tipi'],['yakit','Yakıt'],['vites','Vites'],['cekis','Çekiş'],['renk','Renk'],['hasar','Boya / değişen'],['kimden','Kimden'],['takas','Takas'],['sehir','Şehir']];
+const RG=[['fiyat','Fiyat (TL)'],['yil','Yıl'],['km','Kilometre']];
+const SRC={marka:Object.keys(B),model:null,kasa:KS,yakit:Y,vites:V,cekis:C,renk:RK,hasar:H,kimden:K,takas:T,sehir:IL};
+const normTel=t=>{let d=String(t).replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('0'))d='90'+d.slice(1);else if(d.length===10)d='90'+d;return d};
+/* ---- Paylaşım linki (GitHub Pages) ---- */
+const SITE='https://kronikarapp.github.io/kronikar/ilan.html';
+const ilanLink=id=>SITE+'?ilan='+encodeURIComponent(id);
+
+/* ---- İl / İlçe / Mahalle (TurkiyeAPI) ---- */
+const GEOAPI='https://api.turkiyeapi.dev/v2',geoCache={};let provMap=null;
+const trn=x=>String(x).toLocaleLowerCase('tr').replace(/\s+/g,' ').trim();
+const byName=(a,b)=>a.name.localeCompare(b.name,'tr');
+async function geo(path){if(geoCache[path])return geoCache[path];const r=await fetch(GEOAPI+path);if(!r.ok)throw new Error('geo '+r.status);const j=await r.json();if(!Array.isArray(j.data))throw new Error('geo data');return geoCache[path]=j.data}
+async function provId(name){if(!provMap){const a=await geo('/provinces?fields=id,name&limit=100');provMap={};a.forEach(p=>provMap[trn(p.name)]=p.id)}return provMap[trn(name)]}
+function manual(id,name,ph,val){const el=$('#'+id);if(el&&el.tagName==='SELECT')el.outerHTML=`<input name="${name}" id="${id}" required placeholder="${ph}" value="${esc(val||'')}">`}
+async function loadIlce(cur){
+ const il=$('#il')?$('#il').value:'',ilce=$('#ilce'),mah=$('#mah');if(!ilce||ilce.tagName!=='SELECT')return;
+ if(!il){ilce.innerHTML='<option value="">Önce il seçin</option>';if(mah&&mah.tagName==='SELECT')mah.innerHTML='<option value="">Önce ilçe seçin</option>';return}
+ ilce.innerHTML='<option value="">Yükleniyor…</option>';
+ try{
+  const pid=await provId(il);if(!pid)throw new Error('il yok');
+  const a=(await geo(`/provinces/${pid}/districts?fields=id,name&limit=1000`)).slice().sort(byName);
+  ilce.innerHTML='<option value="">Seçin</option>'+a.map(d=>`<option data-id="${d.id}" ${cur&&d.name===cur.ilce?'selected':''}>${esc(d.name)}</option>`).join('');
+  if(mah&&mah.tagName==='SELECT')mah.innerHTML='<option value="">Önce ilçe seçin</option>';
+  if(cur&&cur.ilce)await loadMah(cur);
+ }catch(er){console.error(er);manual('ilce','ilce','İlçe yazın',cur&&cur.ilce);manual('mah','mahalle','Mahalle yazın',cur&&cur.mahalle)}
+}
+async function loadMah(cur){
+ const ilce=$('#ilce'),mah=$('#mah');if(!ilce||!mah||ilce.tagName!=='SELECT'||mah.tagName!=='SELECT')return;
+ const o=ilce.selectedOptions[0],did=o&&o.dataset.id;
+ if(!did){mah.innerHTML='<option value="">Önce ilçe seçin</option>';return}
+ mah.innerHTML='<option value="">Yükleniyor…</option>';
+ try{
+  const a=(await geo(`/districts/${did}/neighborhoods?fields=id,name&limit=1000`)).slice().sort(byName);
+  mah.innerHTML='<option value="">Seçin</option>'+a.map(n=>`<option ${cur&&n.name===cur.mahalle?'selected':''}>${esc(n.name)}</option>`).join('');
+ }catch(er){console.error(er);manual('mah','mahalle','Mahalle yazın',cur&&cur.mahalle)}
+}
+
+const errMsg=e=>({'auth/invalid-credential':'E-posta veya şifre hatalı.','auth/wrong-password':'E-posta veya şifre hatalı.','auth/user-not-found':'E-posta veya şifre hatalı.','auth/email-already-in-use':'Bu e-posta ile zaten hesap var. Giriş yapın.','auth/weak-password':'Şifre en az 6 karakter olmalı.','auth/invalid-email':'E-posta adresi geçersiz.','auth/too-many-requests':'Çok fazla deneme. Biraz bekleyip tekrar deneyin.','auth/popup-closed-by-user':'','auth/cancelled-popup-request':'','auth/operation-not-allowed':'Firebase’de E-posta/Şifre girişi kapalı. Authentication > Sign-in method bölümünden açın.','auth/network-request-failed':'İnternet bağlantısı yok ya da Firebase’e ulaşılamıyor.','auth/unauthorized-domain':'Bu alan adı Firebase’de yetkili değil (Authentication > Settings > Authorized domains).','permission-denied':'Yetkiniz yok (Firestore kuralları).'}[e.code]??('Hata: '+(e.code||e.message)));
+
+function filtered(){
+ const rg=(v,k)=>(!f[k+'_a']||v>=+f[k+'_a'])&&(!f[k+'_b']||v<=+f[k+'_b']);
+ const E=tab==='emlak',SL=E?ESEL:SEL,RL=E?ERG:RG;
+ let a=act().filter(c=>isE(c)===E&&(!f.q||low([c.marka,c.model,c.baslik,c.motor,c.ilce,c.mahalle,c.aciklama].join(' ')).includes(low(f.q)))&&SL.every(([k])=>!f[k]||c[k]===f[k])&&RL.every(([k])=>rg(c[k],k)));
+ const o={'Fiyat (artan)':(x,y)=>x.fiyat-y.fiyat,'Fiyat (azalan)':(x,y)=>y.fiyat-x.fiyat,'Yıl (yeni→eski)':(x,y)=>y.yil-x.yil,'Yıl (eski→yeni)':(x,y)=>x.yil-y.yil,'KM (az→çok)':(x,y)=>x.km-y.km}[f.sira]||((x,y)=>ts(y)-ts(x));
+ return a.sort(o);
+}
+function results(){
+ if(tab==='ana'){const a=act().sort((x,y)=>ts(y)-ts(x));$('#r').innerHTML=(ready?list(a.slice(0,lim),'Henüz ilan yok. İlk ilanı siz verin.'):'<p>İlanlar yükleniyor…</p>')+(a.length>lim?'<p><button data-more>Daha fazla göster</button></p>':'');return}
+ const a=filtered(),sh=a.slice(0,lim);
+ $('#r').innerHTML=`<div class="row"><span class="mu">${a.length} ilan bulundu</span><span style="display:flex;gap:6px"><button data-clr style="width:auto">Temizle</button><button data-ssv style="width:auto">Aramayı kaydet</button></span></div>`+(ready?list(sh,'Henüz ilan yok veya bu filtrelerle ilan bulunamadı.'):'<p>İlanlar yükleniyor…</p>')+(a.length>lim?`<p><button data-more>Daha fazla göster (${a.length-lim})</button></p>`:'');
+}
+const sel=(k,p,a,v)=>`<select data-f="${k}" aria-label="${p}"><option value="">${p}: hepsi</option>${opts(a,v)}</select>`;
+
+function hdr(){
+ $('#hd').innerHTML=`<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#ff6a2b"/><path d="M12 9v22M29 9L14 21l16 10" fill="none" stroke="#0f3d3e" stroke-width="5"/></svg><b>KRONİKAR</b>${user?`<span class="mu" style="color:#cfe;font-size:12px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(user.email)}</span><button data-out>Çıkış</button>`:`<button data-login>Giriş yap</button>`}`;
+}
+function authView(){
+ const m=$('#m');
+ const msg=authMsg?`<div class="${authMsg.t}" role="status">${authMsg.s}</div>`:'';
+ const wait=pend?`<div class="note"><b>${esc(pend.email)}</b> adresine aktivasyon bağlantısı gönderildi. Maildeki <b>Aktif Et</b> bağlantısına basmadan hesabınız açılmaz.<div class="g"><button data-resend>Bağlantıyı tekrar gönder</button><button class="go" data-chk>Aktif ettim, devam</button></div></div>`:'';
+ const google=``;
+ if(authMode==='login')m.innerHTML=`<div class="auth"><h2>Giriş yap</h2>${after?'<div class="note">Devam etmek için giriş yapmalısınız.</div>':''}${msg}${wait}${google}<form id="lg"><label>Gmail / E-posta<input name="email" type="email" required autocomplete="email" placeholder="ornek@gmail.com"></label><label>Şifre<input name="pw" type="password" required autocomplete="current-password"></label><p><button class="go">Giriş yap</button></p></form><button class="link" data-forgot>Şifremi unuttum</button><br><button class="link" data-mode="register">Hesabınız yok mu? Kayıt olun</button><br><button class="link" data-skip>Girişsiz devam et (ilanlara göz at)</button></div>`;
+ else m.innerHTML=`<div class="auth"><h2>Kayıt ol</h2>${msg}${wait}${google}<form id="rg"><label>Gmail / E-posta<input name="email" type="email" required autocomplete="email" placeholder="ornek@gmail.com"></label><label>Şifre (en az 6 karakter)<input name="pw" type="password" required minlength="6" autocomplete="new-password"></label><p><button class="go">Kayıt ol</button></p></form><p class="mu">Kayıttan sonra e-postanıza bir aktivasyon bağlantısı gelir; <b>Aktif Et</b>’e basınca hesabınız açılır.</p><button class="link" data-mode="login">Zaten hesabım var</button></div>`;
+}
+
+function render(){
+ hdr();cur=null;
+ $('#n').innerHTML=[['ana','Ana Sayfa'],['ver','İlan ver'],['fav','Favoriler'],['benim','İlanlarım']].map(([k,t])=>`<button data-t="${k}" class="${tab===k?'on':''}">${t}</button>`).join('');
+ const m=$('#m');
+ if(!cfgOk){m.innerHTML=`<div class="auth" style="max-width:640px"><h2>Firebase ayarı gerekli</h2><p>Dosyanın başındaki <b>firebaseConfig</b> bölümüne Firebase konsolundan aldığınız değerleri yapıştırın (Proje ayarları → Genel → Web uygulaması).</p></div>`;return}
+ if(tab==='giris'){authView();return}
+ if(tab==='ana'){
+  m.innerHTML=`<div class="cats"><button data-cat="ara"><span aria-hidden="true">🚗</span>Otomobil</button><button data-cat="emlak"><span aria-hidden="true">🏠</span>Emlak</button></div><h2>Tüm ilanlar</h2><div id="r"></div>`;
+  results();
+ }else if(tab==='sec'){
+  m.innerHTML=`<h2>Ne ilanı vereceksiniz?</h2><div class="cats"><button data-new="ver"><span aria-hidden="true">🚗</span>Otomobil</button><button data-new="ver_e"><span aria-hidden="true">🏠</span>Emlak</button></div>`;
+ }else if(tab==='ara'||tab==='emlak'){
+  const E=tab==='emlak';
+  const side=(E?ESEL.map(([k,p,a])=>sel(k,p,a||IL,f[k])):SEL.map(([k,p])=>sel(k,p,k==='model'?(B[f.marka]||[]):SRC[k],f[k]))).join('')+(E?ERG:RG).map(([k,p])=>`<h4>${p}</h4><div class="g"><input data-f="${k}_a" type="number" min="0" placeholder="En az" aria-label="${p} en az" value="${esc(f[k+'_a'])}"><input data-f="${k}_b" type="number" min="0" placeholder="En çok" aria-label="${p} en çok" value="${esc(f[k+'_b'])}"></div>`).join('');
+  m.innerHTML=`<h2>${E?'Emlak':'Otomobil'}</h2><input data-f="q" placeholder="${E?'Başlık, ilçe veya kelime ara':'Marka, model veya kelime ara'}" aria-label="Ara" value="${esc(f.q)}"><div class="lay" style="margin-top:8px"><details class="side" ${fopen?'open':''}><summary>Filtreler</summary><div style="display:grid;gap:8px;margin-top:8px">${side}</div></details><div><select data-f="sira" aria-label="Sıralama">${opts(E?SR.slice(0,3):SR,f.sira||SR[0])}</select><div id="r"></div></div></div>`;
+  results();
+ }else if(tab==='ver'){
+  const d=ed,i=(k,t,type='text',x='')=>`<label>${t}<input name="${k}" type="${type}" required ${x} value="${esc(d[k])}"></label>`;
+  const s=(k,t,a,r='')=>`<label>${t}<select name="${k}" ${r}>${r?'<option value="">Seçin</option>':''}${opts(a,d[k])}</select></label>`;
+  m.innerHTML=`<h2>${editId?'İlanı düzenle':'İlan ver'}</h2><form id="fm"><fieldset><legend>1 · Araç</legend>${s('marka','Marka',Object.keys(B),'required id="mk"')}<label>Model<select name="model" id="md" required><option value="">Önce marka seçin</option>${d.marka?opts(B[d.marka]||[],d.model):''}</select></label><label>Motor / paket<input name="motor" required list="mt" placeholder="örn. 1.6 TDI Comfortline" value="${esc(d.motor)}"></label><datalist id="mt"><option value="1.0 TSI"><option value="1.2 TSI"><option value="1.4 TSI"><option value="1.5 TSI"><option value="1.6 TDI"><option value="2.0 TDI"><option value="1.0 TCe"><option value="1.3 TCe"><option value="1.5 dCi"><option value="1.4 Fire"><option value="1.3 Multijet"><option value="1.6 Multijet"><option value="1.2 PureTech"><option value="1.5 BlueHDi"><option value="1.6 HDi"><option value="1.6 MPi"><option value="1.8 Hybrid"><option value="2.0 Hybrid"><option value="LPG"><option value="Elektrik"></datalist>${s('kasa','Kasa tipi',KS)}${i('yil','Yıl','number','min="1950" max="2027"')}${s('yakit','Yakıt',Y)}${s('vites','Vites',V)}${s('cekis','Çekiş',C)}${i('km','Kilometre','number','min="0"')}${s('renk','Renk',RK)}</fieldset>
+  <fieldset><legend>2 · Hasar kaydı</legend><p class="mu">Parçaya dokunun: Orijinal → Lokal boyalı → Boyalı → Değişen</p><div class="diag"><div id="dg">${diagram(hs,true)}</div>${legend()}</div><p id="hl">${hsList(hs)}</p><label class="ck"><input type="checkbox" name="agir" ${d.agirHasar?'checked':''}>Ağır hasar kaydı var</label></fieldset>
+  <fieldset><legend>3 · Satış</legend>${s('kimden','Kimden',K)}${s('takas','Takas',T)}${i('fiyat','Fiyat (TL)','number','min="1"')}${s('sehir','İl',IL,'required id="il"')}<label>İlçe<select name="ilce" id="ilce" required><option value="">Önce il seçin</option></select></label><label>Mahalle<select name="mahalle" id="mah" required><option value="">Önce ilçe seçin</option></select></label><label>Açık adres (cadde/sokak, bina, kapı no)<textarea name="adres" rows="2" required placeholder="örn. Atatürk Cad. No:12 Daire:3">${esc(d.adres)}</textarea></label></fieldset>
+  <fieldset><legend>4 · İlan bilgileri</legend><label>İlan başlığı (boşsa otomatik)<input name="baslik" maxlength="80" value="${esc(d.baslik)}"></label><label>Açıklama<textarea name="aciklama" rows="4">${esc(d.aciklama)}</textarea></label><label>Fotoğraflar (en az 3, en fazla 8)<input id="foto" type="file" accept="image/*" multiple></label><p class="mu" id="pc"></p><div class="th" id="pv"></div><p class="mu">Fotoğrafı kaldırmak için üzerine dokunun.</p></fieldset>
+  <fieldset><legend>5 · İletişim</legend>${i('ad','Ad Soyad')}${i('tel','Telefon','tel','placeholder="05XX XXX XX XX"')}<label class="ck"><input type="checkbox" name="wa" ${d.wa!==false?'checked':''}>WhatsApp’tan mesaj alabilirim</label><p class="mu">Telefon numaranız ilanda görünmez; yalnızca giriş yapan kullanıcılar “Ara” veya “WhatsApp” düğmesiyle ulaşır.</p></fieldset>
+  <p><button class="go" id="sb">${editId?'Değişiklikleri kaydet':'İlanı yayınla'}</button> ${editId?'<button type="button" data-cancel style="margin-top:8px">Vazgeç</button>':''}</p><p id="msg" role="status"></p></form>`;
+  pv();
+  if($('#il')&&$('#il').value)loadIlce(editId?ed:null);
+ }else if(tab==='ver_e'){
+   const d=ed,i=(k,t,type='text',x='')=>`<label>${t}<input name="${k}" type="${type}" required ${x} value="${esc(d[k])}"></label>`;
+   const s=(k,t,a,r='')=>`<label>${t}<select name="${k}" ${r}>${r?'<option value="">Seçin</option>':''}${opts(a,d[k])}</select></label>`;
+   const o=(k,t,a)=>`<label>${t}<select name="${k}"><option value="">Belirtilmedi</option>${opts(a,d[k])}</select></label>`;
+   m.innerHTML=`<h2>${editId?'İlanı düzenle':'Emlak ilanı ver'}</h2><form id="fm"><fieldset><legend>1 · Gayrimenkul</legend>${s('altKategori','Alt kategori',EA,'required')}${s('islem','İşlem tipi',ET,'required')}${s('kimden','Kimden',EK)}${i('fiyat','Fiyat (TL)','number','min="1"')}${i('m2','Metrekare (m²)','number','min="1"')}${o('oda','Oda sayısı',EO)}<label>Bulunduğu kat<input name="kat" value="${esc(d.kat)}"></label>${o('isitma','Isıtma',EI)}${o('binaYasi','Bina yaşı',EY)}${o('tapu','Tapu durumu',ED)}${o('kredi','Krediye uygun',T)}<label>Taşınmaz numarası (isteğe bağlı)<input name="tasinmazNo" inputmode="numeric" value="${esc(d.tasinmazNo)}"></label></fieldset>
+<fieldset><legend>2 · Konum</legend>${s('sehir','İl',IL,'required id="il"')}<label>İlçe<select name="ilce" id="ilce" required><option value="">Önce il seçin</option></select></label><label>Mahalle<select name="mahalle" id="mah" required><option value="">Önce ilçe seçin</option></select></label><label>Açık adres (cadde/sokak, bina, kapı no)<textarea name="adres" rows="2" required placeholder="örn. Atatürk Cad. No:12 Daire:3">${esc(d.adres)}</textarea></label></fieldset>
+  <fieldset><legend>3 · İlan bilgileri</legend><label>İlan başlığı (boşsa otomatik)<input name="baslik" maxlength="80" value="${esc(d.baslik)}"></label><label>Açıklama<textarea name="aciklama" rows="4">${esc(d.aciklama)}</textarea></label><label>Fotoğraflar (en az 3, en fazla 8)<input id="foto" type="file" accept="image/*" multiple></label><p class="mu" id="pc"></p><div class="th" id="pv"></div><p class="mu">Fotoğrafı kaldırmak için üzerine dokunun.</p></fieldset>
+<fieldset><legend>4 · İletişim</legend>${i('ad','Ad Soyad')}${i('tel','Telefon','tel','placeholder="05XX XXX XX XX"')}<label class="ck"><input type="checkbox" name="wa" ${d.wa!==false?'checked':''}>WhatsApp’tan mesaj alabilirim</label><p class="mu">Telefon numaranız ilanda görünmez; yalnızca giriş yapan kullanıcılar “Ara” veya “WhatsApp” düğmesiyle ulaşır.</p></fieldset>
+  <p><button class="go" id="sb">${editId?'Değişiklikleri kaydet':'İlanı yayınla'}</button> ${editId?'<button type="button" data-cancel style="margin-top:8px">Vazgeç</button>':''}</p><p id="msg" role="status"></p></form>`;
+  pv();
+  if($('#il')&&$('#il').value)loadIlce(editId?ed:null);
+ }else if(tab==='fav')m.innerHTML='<h2>Favoriler</h2>'+list(ilanlar.filter(c=>favs.includes(c.id)),'Henüz favoriniz yok.')+'<h2>Kayıtlı aramalar</h2>'+(ss.length?ss.map((s,i)=>`<div class="row" style="padding:6px 0"><span>${esc(s.n)}</span><span style="display:flex;gap:6px"><button data-ss="${i}" style="width:auto">Uygula</button><button data-ssd="${i}" style="width:auto">Sil</button></span></div>`).join(''):'<p class="mu">Kayıtlı aramanız yok.</p>');
+ else m.innerHTML='<h2>İlanlarım</h2>'+list(mineL().sort((a,b)=>ts(b)-ts(a)),'Henüz ilanınız yok. “İlan ver” bölümünden ekleyin.');
+}
+function pv(){
+ const e=$('#pv');if(!e)return;
+ e.innerHTML=photos.map((p,i)=>`<img src="${p}" alt="Fotoğraf ${i+1}" data-rm="${i}">`).join('');
+ const pc=$('#pc');if(pc)pc.innerHTML=`${photos.length}/8 fotoğraf `+(photos.length<3?'<b style="color:#d7263d">(en az 3 gerekli)</b>':'✓');
+}
+function detail(id){
+ const c=ilanlar.find(x=>x.id===id);if(!c){render();return}
+ cur=id;hdr();
+ const own=user&&c.uid===user.uid,n=(c.fotos||[]).length,th=n>1?`<div class="th">${c.fotos.map((p,i)=>`<img src="${p}" alt="Fotoğraf ${i+1}" data-gi="${i}" class="${i?'':'on'}">`).join('')}</div>`:'';
+ const rows=[['İlan no',c.id],...(isE(c)?[['Alt kategori',c.altKategori],['İşlem tipi',c.islem],['Oda sayısı',c.oda],['Metrekare',c.m2+' m²'],['Kat',c.kat],['Isıtma',c.isitma],['Bina yaşı',c.binaYasi],['Tapu durumu',c.tapu],['Krediye uygun',c.kredi],['Taşınmaz no',c.tasinmazNo],['Kimden',c.kimden],['Şehir',c.sehir],['İlçe',c.ilce],['Mahalle',c.mahalle]]:[['Marka',c.marka],['Model',c.model],['Motor / paket',c.motor],['Kasa tipi',c.kasa],['Yıl',c.yil],['Yakıt',c.yakit],['Vites',c.vites],['Çekiş',c.cekis],['Kilometre',tl(c.km)+' km'],['Renk',c.renk],['Boya / değişen',c.hasar],['Kimden',c.kimden],['Takas',c.takas],['Şehir',c.sehir],['İlçe',c.ilce],['Mahalle',c.mahalle]])].filter(r=>r[1]);
+ const h=c.hasarlar||{};
+ $('#m').innerHTML=`<p><button data-back>Geri dön</button></p><div class="car" style="cursor:auto"><div id="big">${pic(c)}</div>${th}<div class="in"><h3>${esc(c.baslik)}</h3><div class="pr">${tl(c.fiyat)} TL</div><table>${rows.map(r=>`<tr><td>${r[0]}</td><td><b>${esc(r[1])}</b></td></tr>`).join('')}</table>${c.adres?`<p><b>Adres:</b> ${esc(c.adres)}</p>`:''}${c.sehir?`<p><button data-map="${id}">📍 Konum</button></p>`:''}${isE(c)?'':`<h4>Hasar kaydı</h4><div class="diag">${diagram(h,false)}${legend()}</div><p>${hsList(h)}</p>`}${c.agirHasar?'<p><b>Ağır hasar kaydı var.</b></p>':''}<h4>Açıklama</h4><p>${esc(c.aciklama)||'—'}</p><p>Satıcı: <b>${esc(c.ad)}</b></p>${own?'<p class="mu">Bu sizin ilanınız.</p>':`<div class="g"><button class="go" data-call="${id}">Ara</button>${c.wa?`<button class="wa" data-wa="${id}">WhatsApp ile yaz</button>`:''}</div><p id="cm" role="status" class="mu"></p>`}</div></div><div class="g"><button class="go" data-fav="${id}">${favs.includes(id)?'Favoriden çıkar':'Favoriye ekle'}</button><button data-share="${id}">Paylaş</button>${own?`<button data-edit="${id}">İlanı düzenle</button><button data-pas="${id}">${c.pasif?'Yayına al':'Yayından kaldır'}</button><button data-del="${id}">İlanı sil</button>`:''}</div>`;
+ scrollTo(0,0);
+}
+function refresh(){
+ if(cur){if(ilanlar.find(x=>x.id===cur))detail(cur);else render();return}
+ if(['ana','ara','emlak'].includes(tab)&&$('#r'))results();else if(tab==='fav'||tab==='benim')render();
+}
+const need=fn=>{if(user){fn();return}after=fn;tab='giris';authMode='login';authMsg=null;render()};
+async function userSave(p){if(user)try{await setDoc(doc(db,'users',user.uid),p,{merge:true})}catch(e){console.error(e)}}
+async function toggleFav(id){favs=favs.includes(id)?favs.filter(i=>i!==id):[...favs,id];await userSave({favs})}
+async function contactOf(id){try{const s=await getDoc(doc(db,'contacts',id));return s.exists()?s.data():null}catch(e){return null}}
+async function reach(id,mode){
+ const out=$('#cm');if(out)out.textContent='Yükleniyor…';
+ const ct=await contactOf(id);
+ if(!ct||!ct.tel){if(out)out.textContent='İletişim bilgisi alınamadı.';return}
+ if(out)out.textContent='';
+ if(mode==='tel')location.href='tel:+'+ct.tel;
+ else{const c=ilanlar.find(x=>x.id===id),u=`https://wa.me/${ct.tel}?text=${encodeURIComponent('Merhaba, KRONİKAR’daki '+(c?c.baslik:'ilanınız')+' ilanı hakkında bilgi almak istiyorum. (İlan no: '+id+')\nİlana gir: '+ilanLink(id))}`;if(!window.open(u,'_blank'))location.href=u}
+}
+async function startEdit(id){
+ const c=ilanlar.find(x=>x.id===id),ct=await contactOf(id);
+ ed={...c,tel:ct?('0'+String(ct.tel).replace(/^90/,'')):'',wa:c.wa!==false};photos=[...(c.fotos||[])];hs={...(c.hasarlar||{})};editId=id;tab=isE(c)?'ver_e':'ver';render();
+}
+function newForm(){editId=null;ed={ad:user?.displayName||''};photos=[];hs={};tab='ver'}
+async function loadUser(){try{const s=await getDoc(doc(db,'users',user.uid));const d=s.exists()?s.data():{};favs=d.favs||[];ss=d.ss||[]}catch(e){favs=[];ss=[]}}
+async function afterLogin(){
+ await loadUser();
+ const a=after;after=null;authMsg=null;
+ if(tab==='giris'){tab='ana'}
+ if(cur&&ilanlar.find(x=>x.id===cur))detail(cur);else render();
+ if(a)a();
+}
+
+document.addEventListener('click',async e=>{
+ const q=s=>e.target.closest(s);let x;
+ if(x=q('[data-t]')){const t=x.dataset.t;lim=12;const go=()=>{editId=null;tab=t==='ver'?'sec':t;if(t==='ana')f={};render()};if(t==='ana')go();else need(go)}
+ else if(x=q('[data-cat]')){tab=x.dataset.cat;f={};fopen=false;lim=12;render()}
+  else if(x=q('[data-new]')){const k=x.dataset.new;need(()=>{newForm();tab=k;render()})}
+  else if(q('[data-login]')){after=null;tab='giris';authMode='login';authMsg=null;render()}
+ else if(q('[data-skip]')){after=null;tab='ana';render()}
+ else if(q('[data-out]')){await signOut(auth);favs=[];ss=[];tab='ana';render()}
+ else if(x=q('[data-mode]')){authMode=x.dataset.mode;authMsg=null;authView()}
+ else if(q('[data-google]')){try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(er){const s=errMsg(er);authMsg=s?{t:'err',s}:null;authView()}}
+ else if(q('[data-forgot]')){const em=prompt('Şifre sıfırlama bağlantısı için e-posta adresiniz:');if(em){try{await sendPasswordResetEmail(auth,em);authMsg={t:'ok',s:'Şifre sıfırlama bağlantısı e-postanıza gönderildi.'}}catch(er){authMsg={t:'err',s:errMsg(er)}}authView()}}
+ else if(q('[data-resend]')){try{await sendEmailVerification(pend);authMsg={t:'ok',s:'Aktivasyon bağlantısı tekrar gönderildi. Spam klasörüne de bakın.'}}catch(er){authMsg={t:'err',s:errMsg(er)}}authView()}
+ else if(q('[data-chk]')){try{await pend.reload();if(pend.emailVerified){await pend.getIdToken(true);user=auth.currentUser;pend=null;await afterLogin()}else{authMsg={t:'err',s:'Hesap henüz aktif edilmemiş. Maildeki “Aktif Et” bağlantısına basın.'};authView()}}catch(er){authMsg={t:'err',s:errMsg(er)};authView()}}
+ else if(q('[data-back]'))render();
+ else if(x=q('[data-fav2]')){const id=x.dataset.fav2;need(async()=>{await toggleFav(id);refresh()});if(user){x.textContent=favs.includes(id)?'☆':'★'}e.stopPropagation();return}
+ else if(x=q('[data-fav]')){const id=x.dataset.fav;need(async()=>{await toggleFav(id);detail(id)})}
+ else if(x=q('[data-call]')){const id=x.dataset.call;need(()=>{detail(id);reach(id,'tel')})}
+ else if(x=q('[data-wa]')){const id=x.dataset.wa;need(()=>{detail(id);reach(id,'wa')})}
+ else if(x=q('[data-share]')){const c=ilanlar.find(i=>i.id===x.dataset.share);if(c){const t=`KRONİKAR’da bu ilana bak: ${c.baslik} – ${tl(c.fiyat)} TL (${c.sehir}${c.ilce?' / '+c.ilce:''})\nİlana gir: ${ilanLink(c.id)}`;location.href='https://wa.me/?text='+encodeURIComponent(t)}}
+ else if(x=q('[data-map]')){const c=ilanlar.find(i=>i.id===x.dataset.map);if(c){const qy=[c.adres,c.mahalle,c.ilce,c.sehir,'Türkiye'].filter(Boolean).join(', ');location.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(qy)}}
+ else if(x=q('[data-edit]'))startEdit(x.dataset.edit);
+ else if(q('[data-cancel]')){editId=null;tab='benim';render()}
+ else if(x=q('[data-pas]')){const c=ilanlar.find(c=>c.id===x.dataset.pas);try{await updateDoc(doc(db,'ilanlar',c.id),{pasif:!c.pasif})}catch(er){alert(errMsg(er))}}
+ else if(x=q('[data-del]')){if(!x.dataset.ok){x.dataset.ok=1;x.textContent='Silmek için tekrar dokunun';return}try{await deleteDoc(doc(db,'ilanlar',x.dataset.del));await deleteDoc(doc(db,'contacts',x.dataset.del))}catch(er){alert(errMsg(er))}tab='benim';render()}
+ else if(x=q('[data-gi]')){document.querySelectorAll('.th img').forEach(i=>i.classList.remove('on'));x.classList.add('on');$('#big').innerHTML=`<img class="ph" alt="" src="${x.src}">`}
+ else if(x=q('[data-rm]')){photos.splice(+x.dataset.rm,1);pv()}
+ else if(x=q('[data-part]'))togglePart(x.dataset.part);
+ else if(q('[data-more]')){lim+=12;results()}
+ else if(q('[data-clr]')){f={};render()}
+ else if(q('[data-ssv]')){need(async()=>{const n=Object.entries(f).filter(([k,v])=>v&&k!=='sira').map(([k,v])=>v).join(' · ')||'Tüm ilanlar';ss.push({n,k:tab,f:{...f}});await userSave({ss});render()})}
+ else if(x=q('[data-ss]')){f={...ss[+x.dataset.ss].f};tab=ss[+x.dataset.ss].k||'ara';render()}
+ else if(x=q('[data-ssd]')){ss.splice(+x.dataset.ssd,1);await userSave({ss});render()}
+ else if(x=q('[data-id]'))detail(x.dataset.id);
+});
+function togglePart(k){hs[k]=((hs[k]||0)+1)%4;if(!hs[k])delete hs[k];$('#dg').innerHTML=diagram(hs,true);$('#hl').innerHTML=hsList(hs)}
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Enter'&&e.key!==' ')return;
+ if(e.target.dataset.id&&e.key==='Enter')detail(e.target.dataset.id);
+ else if(e.target.dataset.part){e.preventDefault();togglePart(e.target.dataset.part);$('#dg [data-part="'+e.target.dataset.part+'"]')?.focus()}
+});
+document.addEventListener('toggle',e=>{if(e.target.matches('.side'))fopen=e.target.open},true);
+document.addEventListener('input',e=>{const k=e.target.dataset.f;if(k){f[k]=e.target.value;lim=12;if(k==='marka'){f.model='';render()}else results()}});
+const shrink=file=>new Promise(r=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,640/img.width);c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);r(c.toDataURL('image/jpeg',.6))};img.onerror=()=>r(null);img.src=u});
+document.addEventListener('change',async e=>{
+ if(e.target.id==='il')loadIlce(null);
+ if(e.target.id==='ilce')loadMah(null);
+ if(e.target.id==='mk')$('#md').innerHTML='<option value="">Seçin</option>'+opts(B[e.target.value]||[]);
+ if(e.target.id!=='foto')return;
+ const room=8-photos.length;
+ for(const fl of [...e.target.files].slice(0,Math.max(room,0))){const p=await shrink(fl);if(p)photos.push(p)}
+ if(e.target.files.length>room)$('#msg').textContent='En fazla 8 fotoğraf eklenir.';
+ e.target.value='';pv();
+});
+document.addEventListener('submit',async e=>{
+ e.preventDefault();const id=e.target.id,fd=Object.fromEntries(new FormData(e.target));
+ if(id==='lg'||id==='rg'){
+  try{
+   if(id==='lg'){
+    const cr=await signInWithEmailAndPassword(auth,fd.email,fd.pw);await cr.user.reload();
+    if(!cr.user.emailVerified){pend=cr.user;authMsg={t:'err',s:'Hesabınız henüz aktif değil. E-postanızdaki “Aktif Et” bağlantısına basın.'};authView()}
+   }else{
+    const cr=await createUserWithEmailAndPassword(auth,fd.email,fd.pw);pend=cr.user;
+    try{await sendEmailVerification(cr.user);authMsg={t:'ok',s:'Kayıt oluşturuldu. E-postanıza aktivasyon bağlantısı gönderdik. Spam klasörüne de bakın.'}}
+    catch(me){authMsg={t:'err',s:'Hesap oluşturuldu ama aktivasyon maili gönderilemedi ('+(me.code||me.message)+'). Aşağıdan “Bağlantıyı tekrar gönder”e basın.'}}
+    authMode='login';authView()
+   }
+  }catch(er){const s=errMsg(er);authMsg=s?{t:'err',s}:null;authView()}
+  return;
+ }
+ if(id!=='fm')return;
+ const msg=$('#msg'),btn=$('#sb');
+ if(photos.length<3){msg.className='err';msg.textContent='İlan için en az 3 fotoğraf eklemelisiniz.';return}
+ const tel=normTel(fd.tel);if(tel.length<11){msg.className='err';msg.textContent='Geçerli bir telefon numarası girin.';return}
+ if(photos.join('').length>900000){msg.className='err';msg.textContent='Fotoğraflar çok büyük. Birkaç fotoğrafı kaldırın.';return}
+ const agir=!!fd.agir,wa=!!fd.wa;
+ const data={marka:fd.marka,model:fd.model,motor:fd.motor,kasa:fd.kasa,yil:+fd.yil,yakit:fd.yakit,vites:fd.vites,cekis:fd.cekis,km:+fd.km,renk:fd.renk,kimden:fd.kimden,takas:fd.takas,fiyat:+fd.fiyat,sehir:fd.sehir,ilce:fd.ilce||'',mahalle:fd.mahalle||'',adres:fd.adres||'',baslik:fd.baslik||`${fd.marka} ${fd.model} ${fd.motor}`,aciklama:fd.aciklama||'',ad:fd.ad,fotos:photos,hasarlar:{...hs},agirHasar:agir,hasar:calcHasar(hs,agir),wa,uid:user.uid};
+ if(tab==='ver_e'){
+  for(const k of ['marka','model','motor','kasa','yil','yakit','vites','cekis','km','renk','takas','hasarlar','agirHasar','hasar'])delete data[k];
+  for(const k of ['altKategori','islem','oda','kat','isitma','binaYasi','tapu','kredi','tasinmazNo'])data[k]=fd[k]||'';
+  data.kategori='emlak';data.m2=+fd.m2;data.baslik=fd.baslik||`${fd.islem} ${fd.oda||fd.altKategori}, ${fd.ilce||fd.sehir}`;
+ }
+ btn.disabled=true;msg.className='mu';msg.textContent='Kaydediliyor…';
+ try{
+  let iid=editId;
+  if(editId)await updateDoc(doc(db,'ilanlar',editId),data);
+  else{data.createdAt=serverTimestamp();data.pasif=false;const r=await addDoc(collection(db,'ilanlar'),data);iid=r.id}
+  await setDoc(doc(db,'contacts',iid),{uid:user.uid,tel,wa});
+  editId=null;tab='benim';render();
+ }catch(er){btn.disabled=false;msg.className='err';msg.textContent=errMsg(er)}
+});
+
+let wantId=(location.hash.match(/ilan=([\w-]+)/)||[])[1]||null;
+function tryOpen(){
+ if(!wantId||!ready)return false;
+ const id=wantId;wantId=null;
+ const c=ilanlar.find(x=>x.id===id);
+ if(!c||(c.pasif&&!(user&&c.uid===user.uid))){render();alert('Bu ilan bulunamadı veya yayından kaldırılmış.');return true}
+ tab='ana';detail(id);return true
+}
+window.openListing=id=>{if(/^[\w-]+$/.test(String(id))){wantId=String(id);tryOpen()}};
+if(cfgOk){
+ onAuthStateChanged(auth,async u=>{
+  if(u&&u.emailVerified){user=u;pend=null;authReady=true;await afterLogin()}
+  else{user=null;pend=u||null;favs=[];ss=[];authReady=true;if(tab==='giris')authView();hdr()}
+ });
+ onSnapshot(query(collection(db,'ilanlar'),orderBy('createdAt','desc')),s=>{ilanlar=s.docs.map(d=>({id:d.id,...d.data()}));ready=true;if(!tryOpen())refresh()},er=>{console.error(er);ready=true;if($('#r'))$('#r').innerHTML=`<p class="err">İlanlar okunamadı: ${esc(errMsg(er))}</p>`});
+}
+/* ---- Android yerel fotoğraf seçici köprüsü ---- */
+window.nativePhoto=d=>{if(photos.length<8){photos.push(d);pv()}};
+window.nativePhotosDone=(t,n)=>{const m=$('#msg');if(!m)return;
+ if(t===0){m.className='mu';m.textContent='Fotoğraf seçilmedi.';return}
+ if(t<0){m.className='err';m.textContent='Galeri açılamadı.';return}
+ m.className=n?'mu':'err';m.textContent=n?(n+' fotoğraf eklendi.'):'Seçilen fotoğraflar okunamadı.'};
+document.addEventListener('click',e=>{
+ if(e.target.id==='foto'&&window.AndroidBridge){
+  e.preventDefault();
+  const room=8-photos.length;
+  if(room<=0){const m=$('#msg');if(m){m.className='err';m.textContent='En fazla 8 fotoğraf eklenir.'}return}
+  AndroidBridge.pickPhotos(room);
+ }
+},true);
+
+render();
+</script>
+</body>
+</html>
